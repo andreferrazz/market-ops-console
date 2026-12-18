@@ -34,7 +34,7 @@ pnpm dev            # http://localhost:3000
 | Command                | What it does                                             |
 | ---------------------- | -------------------------------------------------------- |
 | `pnpm test`            | 18 integration tests (Vitest, Testing Library, MSW)      |
-| `pnpm e2e`             | 13 browser tests (Playwright) against a production build |
+| `pnpm e2e`             | 14 browser tests (Playwright) against a production build |
 | `pnpm lint`            | ESLint, `any` is an error                                |
 | `pnpm typecheck`       | Route types, then `tsc --noEmit`                         |
 | `pnpm build`           | Production build (standalone output)                     |
@@ -201,10 +201,10 @@ real components against the real dataset and a network mocked at the HTTP level.
   rollback, and a server refusal landing on its field.
 - `panel-boundary.test.tsx`: a failing panel is contained and can recover.
 
-**End to end (Playwright), 13 tests in 4 specs,** against the production build:
+**End to end (Playwright), 14 tests in 4 specs,** against the production build:
 deep link and back/forward; the 404; ask, stream and follow a source; refusal
 and Stop; the main journey from the overview to a checked explanation; the
-charts by keyboard only; the accessibility audit.
+charts by keyboard only; the accessibility audit; the page not scrolling behind its header.
 
 Skipped on purpose: unit tests of selectors and formatters (covered through the
 integration tests with hand-computed figures), visual regression, cross-browser
