@@ -190,3 +190,10 @@ for the README, not a substitute for it.
   screen and a half down.
 - **Baseline security headers** on every response. No Content-Security-Policy
   yet: Next's inline hydration scripts need a nonce, a larger change.
+- **A check on the live site found the page scrolling behind its own header.**
+  Visually hidden text inside the scrolling columns was positioned against the
+  document and stretched it to twice the window height. The columns are now
+  positioning contexts, the body clips, and a test pins the document height.
+- **Heat cells print what is announced.** They showed rounded figures (93)
+  while the accessible name said 92.6%; axe flagged the mismatch (WCAG 2.5.3).
+  Cells now show one decimal.

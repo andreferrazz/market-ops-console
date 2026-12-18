@@ -90,7 +90,7 @@ export function AssistantPanel() {
         }
       }}
       aria-labelledby="assistant-heading"
-      className="border-ai-line/40 bg-ai-soft flex w-full flex-col gap-3 border-t p-5 xl:w-[400px] xl:shrink-0 xl:border-t-0 xl:border-l"
+      className="border-ai-line/40 bg-ai-soft relative flex w-full flex-col gap-3 border-t p-5 xl:w-[400px] xl:shrink-0 xl:border-t-0 xl:border-l"
     >
       <h2 id="assistant-heading" className="font-display text-[17px] font-semibold">
         Assistant
@@ -109,7 +109,7 @@ export function AssistantPanel() {
 
       <div
         ref={log}
-        className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto"
+        className="relative flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto"
         tabIndex={turns.length ? 0 : -1}
         role="group"
         aria-label="Conversation"
