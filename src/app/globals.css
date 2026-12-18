@@ -3,8 +3,10 @@
 /*
  * Design tokens. Components use these names only (bg-surface, text-muted,
  * bg-heat-3 ...), never raw hex values, so the palette changes in one place.
+ * `static` keeps every token in the CSS: charts read them as var(--color-...)
+ * from SVG attributes, which Tailwind cannot see and would otherwise drop.
  */
-@theme {
+@theme static {
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -44,7 +46,19 @@
   --color-heat-5: #dbeafe;
   --color-heat-6: #93c5fd;
   --color-heat-7: #1d4ed8;
-  --color-land: #f0f1f4;
+  --color-land: #e9ebef;
+
+  /* Sequential scale for magnitudes (revenue, share), 1 = lowest */
+  --color-seq-1: #eff6ff;
+  --color-seq-2: #bfdbfe;
+  --color-seq-3: #60a5fa;
+  --color-seq-4: #2563eb;
+  --color-seq-5: #1e3a8a;
+
+  /* Series in a comparison. Told apart by dash and marker as well. */
+  --color-series-1: #111827;
+  --color-series-2: #0f766e;
+  --color-series-3: #be185d;
 
   /* AI-generated content: always dashed and violet, never used for source data */
   --color-ai: #5b21b6;
@@ -77,4 +91,14 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Countries on the map are links: show focus on the shape itself. */
+.map-market:focus-visible {
+  outline: none;
+}
+.map-market:focus-visible path,
+.map-market:hover path {
+  stroke: var(--color-ink);
+  stroke-width: 2.5;
 }

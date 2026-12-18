@@ -10,7 +10,7 @@ test("a shared link restores the view, and back/forward replays each step", asyn
     "aria-pressed",
     "true",
   );
-  await expect(page.getByText("$1.21M")).toBeVisible();
+  await expect(page.getByText("$1.21M", { exact: true })).toBeVisible();
 
   // Drill into a product: the path changes, the filters come along.
   await page
@@ -23,7 +23,7 @@ test("a shared link restores the view, and back/forward replays each step", asyn
   // Change the period: a new history entry.
   await page.getByLabel("Period").selectOption("2026-05");
   await expect(page).toHaveURL(/\/eu\/de\/veltrix\?view=analyst$/);
-  await expect(page.getByText("$574K")).toBeVisible();
+  await expect(page.getByText("$574K", { exact: true })).toBeVisible();
 
   // Climb back up through the breadcrumb.
   await page
@@ -31,7 +31,7 @@ test("a shared link restores the view, and back/forward replays each step", asyn
     .getByRole("link", { name: "Europe" })
     .click();
   await expect(page.getByRole("heading", { level: 1, name: "Europe" })).toBeVisible();
-  await expect(page.getByRole("row")).toHaveCount(1 + 5);
+  await expect(page.getByRole("table", { name: /^Markets,/ }).getByRole("row")).toHaveCount(1 + 5);
 
   // Back, back: product in May, then product in March.
   await page.goBack();
