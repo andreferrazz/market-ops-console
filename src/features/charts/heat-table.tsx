@@ -64,8 +64,9 @@ export function HeatTable({
     rows.flatMap((row) => row.values),
     currency,
   );
-  const short = (value: number) =>
-    measure === "revenue" ? meta.format(value, currency) : value.toFixed(0);
+  // What a cell prints must be part of what a screen reader says for it
+  // (WCAG 2.5.3), so cells show the same one-decimal figure, minus the unit.
+  const short = (value: number) => meta.format(value, currency).replace("%", "");
   const hasAnomaly = rows.some((row) => months.some((m) => row.anomalies.has(m)));
 
   return (

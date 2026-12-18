@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main id="main" className="flex flex-col items-start gap-3 p-6">
+    <main id="main" tabIndex={-1} className="flex flex-col items-start gap-3 p-6">
       <h1 className="font-display text-[28px] leading-tight font-semibold">
         Nothing at this address
       </h1>
