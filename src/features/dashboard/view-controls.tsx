@@ -52,3 +52,17 @@ export function ViewToggle() {
     </div>
   );
 }
+
+export function AssistantToggle() {
+  const { assistant, setFilters } = useFilters();
+  return (
+    <button
+      type="button"
+      aria-pressed={assistant}
+      onClick={() => void setFilters({ assistant: !assistant })}
+      className={`border-ai-line h-9 rounded-(--radius-control) border px-3.5 font-medium ${assistant ? "bg-ai text-surface" : "bg-surface text-ai-ink"}`}
+    >
+      Assistant
+    </button>
+  );
+}

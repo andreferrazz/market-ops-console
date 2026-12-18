@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Breadcrumb } from "@/features/dashboard/breadcrumb";
-import { PeriodPicker, ViewToggle } from "@/features/dashboard/view-controls";
+import { AssistantToggle, PeriodPicker, ViewToggle } from "@/features/dashboard/view-controls";
 
 export function AppHeader() {
   return (
@@ -23,6 +23,7 @@ export function AppHeader() {
       <div className="flex-1" />
       <PeriodPicker />
       <ViewToggle />
+      <AssistantToggle />
     </header>
   );
 }

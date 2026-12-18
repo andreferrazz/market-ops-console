@@ -25,6 +25,8 @@
   --color-below-strong: #9a3412;
   --color-below-soft: #fff7ed;
   --color-caution: #f59e0b;
+  --color-caution-strong: #92400e;
+  --color-caution-soft: #fffbeb;
 
   /* Status chips: differ in lightness and shape as well as hue */
   --color-on-track-bg: #dbeafe;
