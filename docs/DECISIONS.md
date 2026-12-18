@@ -82,3 +82,18 @@ for the README, not a substitute for it.
 - **Screen readers get one announcement per state change**, not one per token.
 - **`X-Accel-Buffering: no`** on the route so a reverse proxy does not turn
   the stream into one lump.
+
+## Phase 4: executive overview
+
+- **The executive view answers three questions before any table:** how are we
+  doing (tiles), what needs me (ranked list), where is it (regions, movers).
+  The analyst view skips the panels and goes straight to the dense table.
+- **"Needs attention" sorts by status, then by distance below forecast.**
+  Status comes from the dataset; the gap and growth beside it are computed, so
+  a reader can see why Spain is off track while above forecast (it is shrinking).
+- **Status is only known for the latest month.** When an earlier period is
+  selected the panels say "status as of May 2026" rather than implying history.
+- **Region bars diverge from 100%**, so above and below forecast differ by
+  direction as well as colour, and the value is always printed.
+- **The sparkline is decorative** (`aria-hidden`): the figures carry the data.
+- **Every row is a link into the drill path** and keeps the current filters.
