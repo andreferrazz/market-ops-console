@@ -4,12 +4,12 @@ This pack contains the data and a fake backend for the Market Operations console
 
 ## What's inside
 
-| File | What it is |
-| --- | --- |
-| `data.json` | The canonical market operations dataset: regions, markets (with ISO country codes and latest-period KPIs), products, and a 24-month series. Identical for every candidate. |
-| `fixtures.json` | Canned question to answer pairs for the assistant, including a low-confidence answer, an abstain, an error, and a long response. Citations point at real ids in `data.json`. |
-| `reference/chat-route.ts` | A ~40-line Next.js App Router handler that streams a fixture as Server-Sent Events. |
-| `CONTRACT.md` | The streaming event contract and the full shape of `data.json` and `fixtures.json`. Read this first. |
+| File                      | What it is                                                                                                                                                                   |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data.json`               | The canonical market operations dataset: regions, markets (with ISO country codes and latest-period KPIs), products, and a 24-month series. Identical for every candidate.   |
+| `fixtures.json`           | Canned question to answer pairs for the assistant, including a low-confidence answer, an abstain, an error, and a long response. Citations point at real ids in `data.json`. |
+| `reference/chat-route.ts` | A ~40-line Next.js App Router handler that streams a fixture as Server-Sent Events.                                                                                          |
+| `CONTRACT.md`             | The streaming event contract and the full shape of `data.json` and `fixtures.json`. Read this first.                                                                         |
 
 ## Using it
 
