@@ -30,3 +30,8 @@ for the README, not a substitute for it.
 - **Tests run the whole path** (fetch, validation, selectors, formatting, DOM)
   against the real dataset with MSW; no test targets a selector or formatter
   alone.
+- **Next's Cache Components mode is off.** The scaffold turns it on, but it
+  forbids reading the clock during prerender, which TanStack Query does when it
+  stamps cache entries. With it on, the data-driven part of the page fell back
+  to client-only rendering. Plain static prerendering gives a fully rendered
+  first paint (38 KB of HTML after gzip, dataset included).

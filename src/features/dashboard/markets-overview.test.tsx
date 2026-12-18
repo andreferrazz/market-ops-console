@@ -56,7 +56,7 @@ test("refuses a dataset that breaks the contract instead of rendering wrong numb
 
   await expect(
     (async () => {
-      const { datasetQuery } = await import("@/lib/data/use-dataset");
+      const { datasetQuery } = await import("@/lib/data/dataset-query");
       const { QueryClient } = await import("@tanstack/react-query");
       return new QueryClient().fetchQuery({ ...datasetQuery, retry: false });
     })(),

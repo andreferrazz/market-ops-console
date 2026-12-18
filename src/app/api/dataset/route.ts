@@ -1,6 +1,8 @@
 import { getDataset } from "@/lib/data/dataset.server";
 
-// No request-time data is read, so this response is prerendered at build time.
+// The data never changes at runtime, so the response is built once.
+export const dynamic = "force-static";
+
 export function GET() {
   return Response.json(getDataset());
 }
