@@ -10,6 +10,7 @@ import { useDatasetIndex } from "@/lib/data/use-dataset";
 import { marketsIn } from "@/lib/data/selectors";
 import { formatPeriod } from "@/lib/format";
 import { scopeLabel } from "@/lib/url/scope";
+import { AnomalyCallout } from "./anomaly-callout";
 import { MarketTree } from "./market-tree";
 import { MarketsTable } from "./markets-table";
 import { KpiTiles } from "./kpi-tiles";
@@ -58,6 +59,9 @@ export function Dashboard() {
           </p>
         </div>
         <KpiTiles scope={scope} period={period} />
+        {market && scope.level === "market" && (
+          <AnomalyCallout market={market} period={period} hrefFor={hrefFor} />
+        )}
         {grouped && view === "executive" && (
           <div className="grid items-start gap-4 @4xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <NeedsAttention scope={scope} period={period} />

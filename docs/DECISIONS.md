@@ -127,3 +127,15 @@ for the README, not a substitute for it.
   viewport.
 - **`@theme static`**: charts read tokens as `var(--color-…)` in SVG
   attributes, which Tailwind cannot see and would otherwise drop from the CSS.
+
+## Phase 6: the views work together
+
+- **Everything that navigates is a link built by one function**, so a map
+  country, a heat cell, a ranked row and an assistant source all land on the
+  same kind of URL and all keep the filters.
+- **The dashboard hands questions to the assistant where they arise.** A
+  flagged anomaly offers "Show that month" and "Ask the assistant why"; the
+  assistant's sources lead back into the dashboard. That loop is the product.
+- **The assistant suggests a question about what is on screen first.**
+- **Two journey tests cover it end to end:** overview to a checked explanation,
+  and the charts driven from the keyboard alone.
