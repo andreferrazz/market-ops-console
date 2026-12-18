@@ -51,3 +51,34 @@ for the README, not a substitute for it.
   behaviour for free.
 - **E2E runs against the production standalone build**, the same server the
   Docker image ships.
+
+## Phase 3: assistant, streaming core
+
+- **The stream contract is a Zod schema shared by both ends.** The mock route
+  builds events from it; the browser validates every event against it. A
+  malformed event is an error state, never a half-rendered answer.
+- **`fetch` + a reader, not `EventSource`**, because the endpoint is a POST.
+  The parser buffers until a blank line, so events split across network chunks
+  are handled (there is a test that cuts the stream into 7-byte pieces).
+- **Conversation state is a reducer in a provider above the pages**, not the
+  query cache: it is driven by a stream and belongs to this tab. Sitting above
+  the pages means following a citation does not lose the thread.
+- **Stop aborts the request and keeps the partial text**, labelled "partial,
+  unchecked", with no sources and no confidence: those only arrive with the
+  final event, and showing them early would overstate what is known.
+- **A stream that closes without a final event is an error**, not a short
+  answer.
+- **Citations are resolved against the dataset.** The label, the figures and
+  the link all come from the data; the model's own label is ignored. A
+  citation that points at nothing is counted and shown as unverifiable.
+- **Claims are tied to evidence by name.** Fixtures cite per answer, not per
+  sentence, so the first mention of a cited market in the text gets the
+  source number. A real model should return character offsets instead.
+- **Trust is shown by form, not colour alone:** dashed violet = AI-written,
+  solid ink = read from source data; low confidence changes the border, the
+  ground, the meter and adds a sentence; a refusal is a different component
+  with no confidence meter at all.
+- **Model output is rendered as text nodes only.** No markdown, no HTML.
+- **Screen readers get one announcement per state change**, not one per token.
+- **`X-Accel-Buffering: no`** on the route so a reverse proxy does not turn
+  the stream into one lump.

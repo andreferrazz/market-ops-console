@@ -51,7 +51,10 @@ export function MarketTree() {
   };
 
   return (
-    <nav aria-label="Markets" className="flex w-full flex-col gap-0.5 p-3 md:w-60 md:shrink-0">
+    <nav
+      aria-label="Markets"
+      className="flex w-full flex-col gap-0.5 p-3 md:w-60 md:shrink-0 xl:overflow-y-auto"
+    >
       {item({ level: "portfolio" }, "Portfolio", "pl-2", null, true)}
       <ul className="flex flex-col gap-0.5">
         {regions.map((region) => (

@@ -1,7 +1,13 @@
 "use client";
 
 import { useParams, useSearchParams } from "next/navigation";
-import { parseAsArrayOf, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
+import {
+  parseAsArrayOf,
+  parseAsBoolean,
+  parseAsString,
+  parseAsStringLiteral,
+  useQueryStates,
+} from "nuqs";
 import { useCallback, useMemo } from "react";
 import type { Scope } from "@/lib/data/selectors";
 import { useDatasetIndex } from "@/lib/data/use-dataset";
@@ -26,7 +32,7 @@ export function useScope(): Scope {
   return useMemo(() => scopeFromPath(index, path ?? []) ?? { level: "portfolio" }, [index, path]);
 }
 
-/** Period, map KPI, comparison set and audience view, read from the query string. */
+/** Period, map KPI, comparison set, audience view and panel, read from the query string. */
 export function useFilters() {
   const index = useDatasetIndex();
   const { periods, latestPeriod } = index.dataset.meta;
@@ -37,6 +43,7 @@ export function useFilters() {
       kpi: parseAsStringLiteral(MAP_KPIS).withDefault("attainment"),
       compare: parseAsArrayOf(parseAsString).withDefault([]),
       view: parseAsStringLiteral(VIEWS).withDefault("executive"),
+      assistant: parseAsBoolean.withDefault(true),
     }),
     [periods, latestPeriod],
   );
