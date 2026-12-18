@@ -139,3 +139,29 @@ for the README, not a substitute for it.
 - **The assistant suggests a question about what is on screen first.**
 - **Two journey tests cover it end to end:** overview to a checked explanation,
   and the charts driven from the keyboard alone.
+
+## Phase 7: alert rule form
+
+- **One Zod schema is the rule**, used by the form (through React Hook Form's
+  resolver) and by the mock endpoint. Cross-field rules live in it: a scope
+  needs its region or market, "between" needs an upper bound above the lower,
+  the recipient's format depends on the channel, and two conditions that can
+  never both be true are refused when all must hold.
+- **React Hook Form, uncontrolled inputs.** Typing in one field does not
+  re-render the others; the preview subscribes to values separately.
+- **Validation waits until a field is left, then follows typing** (`onTouched`):
+  no errors shouted at an empty form, quick feedback once someone is fixing.
+- **The live preview runs the rule against the latest month** with the same
+  selectors the dashboard uses, so "would flag 2 of 5 markets" is checkable
+  against the dashboard. It warns when a rule matches everything.
+- **Saving is optimistic with rollback.** The rule is listed at once, marked
+  as saving. On failure the list returns to its previous state and the form
+  keeps everything typed. A refusal about one field (duplicate name) is shown
+  on that field, not in a banner.
+- **The mock endpoint is deliberately unkind:** 700 ms slow, re-validates,
+  rejects duplicate names, and fails when the name contains "fail". Rules live
+  in memory and are lost on restart; there is no backend to build.
+- **Errors are tied to their inputs** with `aria-invalid` and
+  `aria-describedby`; focus moves to an invalid field on submit.
+- Known gap: with several invalid fields, focus goes to the first one in
+  registration order, which for a newly added condition is not visual order.
