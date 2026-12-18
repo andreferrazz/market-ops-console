@@ -9,7 +9,7 @@ export default function AlertsPage() {
   return (
     <main
       id="main"
-      className="@container flex w-full max-w-[1200px] flex-col gap-5 p-6 xl:overflow-y-auto"
+      className="@container relative flex w-full max-w-[1200px] flex-col gap-5 p-6 xl:overflow-y-auto"
     >
       <div>
         <h1 className="font-display text-[28px] leading-tight font-semibold">Alert rules</h1>

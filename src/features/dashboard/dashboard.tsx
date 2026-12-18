@@ -65,7 +65,7 @@ export function Dashboard() {
       <main
         id="main"
         tabIndex={-1}
-        className="@container flex min-w-0 flex-1 flex-col gap-4 p-6 xl:overflow-y-auto"
+        className="@container relative flex min-w-0 flex-1 flex-col gap-4 p-6 xl:overflow-y-auto"
       >
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <h1 className="font-display text-[28px] leading-tight font-semibold">

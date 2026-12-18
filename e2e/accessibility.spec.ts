@@ -57,6 +57,17 @@ test("no violations in the assistant's answer states or the form's error state",
   expect(await audit(page)).toEqual([]);
 });
 
+test("on a wide screen the page itself never scrolls, so the header stays put", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/?view=analyst");
+  // Visually hidden text inside a scrolling column must not stretch the document.
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(900);
+  await page.getByRole("table", { name: /^Markets,/ }).scrollIntoViewIfNeeded();
+  await expect(page.getByRole("banner")).toBeInViewport({ ratio: 1 });
+});
+
 test("keyboard: skip link, visible focus, and the assistant without a mouse", async ({ page }) => {
   await page.goto("/");
 

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col font-sans xl:h-screen xl:overflow-hidden">
+      <body className="flex min-h-full flex-col font-sans xl:h-screen xl:overflow-clip">
         <a
           href="#main"
           className="bg-ink text-surface sr-only z-50 rounded-(--radius-control) px-3 py-2 focus:not-sr-only focus:absolute focus:top-2 focus:left-2"

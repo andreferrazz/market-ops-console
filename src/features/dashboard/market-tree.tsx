@@ -69,7 +69,7 @@ export function MarketTree() {
       <nav
         id="market-tree"
         aria-label="Markets"
-        className={`${open ? "flex" : "hidden"} w-full flex-col gap-0.5 p-3 md:flex md:w-60 md:shrink-0 xl:overflow-y-auto`}
+        className={`${open ? "flex" : "hidden"} relative w-full flex-col gap-0.5 p-3 md:flex md:w-60 md:shrink-0 xl:overflow-y-auto`}
       >
         {item({ level: "portfolio" }, "Portfolio", "pl-2", null, true)}
         <ul className="flex flex-col gap-0.5">
