@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Components use these names only (bg-surface, text-muted,
+ * bg-heat-3 ...), never raw hex values, so the palette changes in one place.
+ */
+@theme {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Surfaces and text */
+  --color-ground: #f4f5f7;
+  --color-surface: #ffffff;
+  --color-ink: #111827;
+  --color-ink-soft: #374151;
+  --color-muted: #4b5563;
+  --color-line: #e2e5ea;
+  --color-line-strong: #c5cad3;
+
+  /* Data: blue is above plan, orange below. Never the only signal. */
+  --color-above: #1d4ed8;
+  --color-above-strong: #1e3a8a;
+  --color-below: #c2410c;
+  --color-below-strong: #9a3412;
+  --color-below-soft: #fff7ed;
+  --color-caution: #f59e0b;
+
+  /* Status chips: differ in lightness and shape as well as hue */
+  --color-on-track-bg: #dbeafe;
+  --color-on-track-fg: #1e3a8a;
+  --color-at-risk-bg: #ffedd5;
+  --color-at-risk-fg: #9a3412;
+  --color-off-track-bg: #111827;
+  --color-off-track-fg: #ffffff;
+
+  /* Diverging scale for attainment, 1 = far below forecast, 7 = far above */
+  --color-heat-1: #c2410c;
+  --color-heat-2: #fdba74;
+  --color-heat-3: #ffedd5;
+  --color-heat-4: #d1d5db;
+  --color-heat-5: #dbeafe;
+  --color-heat-6: #93c5fd;
+  --color-heat-7: #1d4ed8;
+  --color-land: #f0f1f4;
+
+  /* AI-generated content: always dashed and violet, never used for source data */
+  --color-ai: #5b21b6;
+  --color-ai-line: #7c3aed;
+  --color-ai-soft: #faf8ff;
+  --color-ai-ink: #4c1d95;
+
+  --radius-card: 10px;
+  --radius-control: 8px;
+}
+
+body {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-above);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

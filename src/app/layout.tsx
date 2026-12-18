@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
+import { AppHeader } from "@/components/app-header";
+import "./globals.css";
+
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: { default: "Market Ops", template: "%s · Market Ops" },
+  description:
+    "Market operations console: portfolio performance against forecast, with an assistant that cites its evidence.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col font-sans">
+        <a
+          href="#main"
+          className="bg-ink text-surface sr-only z-50 rounded-(--radius-control) px-3 py-2 focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
+        >
+          Skip to content
+        </a>
+        <AppHeader />
+        {children}
+      </body>
+    </html>
+  );
+}
