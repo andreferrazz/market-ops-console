@@ -13,39 +13,17 @@ const CHIP_CLASS: Record<Status, string> = {
 };
 
 /** Circle, triangle, square: status reads by shape as well as by colour. */
-export function StatusGlyph({
-  status,
-  className,
-}: {
-  status: Status;
-  className?: string;
-}) {
+export function StatusGlyph({ status, className }: { status: Status; className?: string }) {
   return (
-    <svg
-      width="10"
-      height="10"
-      viewBox="0 0 10 10"
-      aria-hidden="true"
-      className={className}
-    >
-      {status === "on_track" && (
-        <circle cx="5" cy="5" r="4.5" fill="currentColor" />
-      )}
+    <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" className={className}>
+      {status === "on_track" && <circle cx="5" cy="5" r="4.5" fill="currentColor" />}
       {status === "at_risk" && <path d="M5 0.5l5 9H0z" fill="currentColor" />}
-      {status === "off_track" && (
-        <rect x="0.5" y="0.5" width="9" height="9" fill="currentColor" />
-      )}
+      {status === "off_track" && <rect x="0.5" y="0.5" width="9" height="9" fill="currentColor" />}
     </svg>
   );
 }
 
-export function StatusChip({
-  status,
-  label,
-}: {
-  status: Status;
-  label?: string;
-}) {
+export function StatusChip({ status, label }: { status: Status; label?: string }) {
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap ${CHIP_CLASS[status]}`}

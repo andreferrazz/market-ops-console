@@ -11,8 +11,7 @@ const cache = new Map<string, Intl.NumberFormat>();
 function numberFormat(options: Intl.NumberFormatOptions): Intl.NumberFormat {
   const key = JSON.stringify(options);
   let format = cache.get(key);
-  if (!format)
-    cache.set(key, (format = new Intl.NumberFormat(LOCALE, options)));
+  if (!format) cache.set(key, (format = new Intl.NumberFormat(LOCALE, options)));
   return format;
 }
 
@@ -74,10 +73,7 @@ const monthFormats = {
 };
 
 /** `2026-05` -> `May 2026` (long), `May 26` (short) or `May 2026` spelled out (full). */
-export function formatPeriod(
-  period: Period,
-  style: keyof typeof monthFormats = "long",
-): string {
+export function formatPeriod(period: Period, style: keyof typeof monthFormats = "long"): string {
   return monthFormats[style].format(new Date(`${period}-01T00:00:00Z`));
 }
 

@@ -79,9 +79,7 @@ export const datasetSchema = z
     }
     const bad = data.series.find(
       (row) =>
-        !markets.has(row.marketId) ||
-        !products.has(row.productId) ||
-        !periods.has(row.period),
+        !markets.has(row.marketId) || !products.has(row.productId) || !periods.has(row.period),
     );
     if (bad) {
       ctx.addIssue({

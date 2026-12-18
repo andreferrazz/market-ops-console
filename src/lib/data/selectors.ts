@@ -65,9 +65,7 @@ function marketIdsIn(index: DatasetIndex, scope: Scope): string[] {
     case "portfolio":
       return index.dataset.markets.map((m) => m.id);
     case "region":
-      return index.dataset.markets
-        .filter((m) => m.regionId === scope.regionId)
-        .map((m) => m.id);
+      return index.dataset.markets.filter((m) => m.regionId === scope.regionId).map((m) => m.id);
     default:
       return [scope.marketId];
   }
@@ -75,9 +73,7 @@ function marketIdsIn(index: DatasetIndex, scope: Scope): string[] {
 
 /** Markets covered by a scope, in dataset order. */
 export function marketsIn(index: DatasetIndex, scope: Scope): Market[] {
-  return marketIdsIn(index, scope).flatMap(
-    (id) => index.marketsById.get(id) ?? [],
-  );
+  return marketIdsIn(index, scope).flatMap((id) => index.marketsById.get(id) ?? []);
 }
 
 /** One summed point per period for everything inside the scope. */
@@ -114,20 +110,14 @@ export function toKpis(point: PeriodPoint): Kpis {
 }
 
 /** Totals and ratios for a scope in one period. */
-export function kpisAt(
-  index: DatasetIndex,
-  scope: Scope,
-  period: Period,
-): Kpis {
+export function kpisAt(index: DatasetIndex, scope: Scope, period: Period): Kpis {
   const i = index.periodIndex.get(period);
   const point = i === undefined ? undefined : seriesFor(index, scope)[i];
   if (!point) throw new Error(`Unknown period: ${period}`);
   return toKpis(point);
 }
 
-export function countByStatus(
-  markets: readonly Market[],
-): Record<Status, number> {
+export function countByStatus(markets: readonly Market[]): Record<Status, number> {
   const counts: Record<Status, number> = {
     on_track: 0,
     at_risk: 0,

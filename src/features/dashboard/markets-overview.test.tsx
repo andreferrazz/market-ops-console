@@ -37,12 +37,7 @@ test("shows portfolio totals and each market's figures for the chosen month", as
 });
 
 test("follows the period: March 2026 shows Germany's dip", async () => {
-  renderApp(
-    <MarketsTable
-      scope={{ level: "region", regionId: "eu" }}
-      period="2026-03"
-    />,
-  );
+  renderApp(<MarketsTable scope={{ level: "region", regionId: "eu" }} period="2026-03" />);
 
   const germany = within(await screen.findByRole("row", { name: /Germany/ }));
   expect(germany.getByText("$1.21M")).toBeVisible();

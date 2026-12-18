@@ -35,3 +35,19 @@ for the README, not a substitute for it.
   stamps cache entries. With it on, the data-driven part of the page fell back
   to client-only rendering. Plain static prerendering gives a fully rendered
   first paint (38 KB of HTML after gzip, dataset included).
+
+## Phase 2: drill-down and URL state
+
+- **The drill path is the URL path** (`/eu/de/veltrix`); **filters are the
+  query string** (`period`, `kpi`, `compare`, `view`), typed with nuqs. Neither
+  is copied into component state, so a link reproduces the view and each change
+  is a history entry.
+- **Filters change in the browser without a server round trip**, but the page
+  itself renders per request, so a shared link's period is in the first HTML.
+- **Unknown paths are a real 404.** The page validates the path before any
+  streaming boundary, which is why the Suspense boundary sits around the
+  header only. Unknown filter values fall back to their defaults instead.
+- **Period is a native `<select>`.** 24 options, keyboard and screen-reader
+  behaviour for free.
+- **E2E runs against the production standalone build**, the same server the
+  Docker image ships.
