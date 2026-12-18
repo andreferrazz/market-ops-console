@@ -49,6 +49,18 @@ export function AssistantPanel() {
       el.scrollTop = el.scrollHeight;
   }, [last?.text, last?.status, turns.length]);
 
+  // A question can be asked from the dashboard; bring the conversation into view.
+  const panel = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (turns.length > 0) panel.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [turns.length]);
+
+  // Offer a question about what is on screen first.
+  const viewed = scope.level === "portfolio" ? null : trailFor(index, scope).at(-1)?.label;
+  const suggestions = viewed
+    ? [`What should I know about ${viewed}?`, ...SUGGESTIONS.slice(0, 3)]
+    : SUGGESTIONS;
+
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (isStreaming || !draft.trim()) return;
@@ -58,6 +70,7 @@ export function AssistantPanel() {
 
   return (
     <aside
+      ref={panel}
       aria-labelledby="assistant-heading"
       className="border-ai-line/40 bg-ai-soft flex w-full flex-col gap-3 border-t p-5 xl:w-[400px] xl:shrink-0 xl:border-t-0 xl:border-l"
     >
@@ -95,7 +108,7 @@ export function AssistantPanel() {
         {turns.length === 0 && (
           <div className="flex flex-col gap-2">
             <p className="text-muted text-xs font-semibold tracking-wider uppercase">Try asking</p>
-            {SUGGESTIONS.map((suggestion) => (
+            {suggestions.map((suggestion) => (
               <button
                 key={suggestion}
                 type="button"
