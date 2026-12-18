@@ -97,3 +97,33 @@ for the README, not a substitute for it.
   direction as well as colour, and the value is always printed.
 - **The sparkline is decorative** (`aria-hidden`): the figures carry the data.
 - **Every row is a link into the drill path** and keeps the current filters.
+
+## Phase 5: charts
+
+- **Four charts, each chosen for one question:** time series (how did we get
+  here), map (where), heat table (when and where together), radar (how does
+  this market compare).
+- **Every chart has the same numbers as a table one click away**, and the heat
+  map simply is a table: headers, printed values, a link per cell.
+- **Keyboard access uses native semantics, not a custom grid.** Map countries
+  and heat cells are links. The time series is a `slider` over months whose
+  `aria-valuetext` is the full readout; Enter makes that month the period.
+- **The world map is projected ahead of time** (`pnpm build:map`) into path
+  strings. The browser ships 30 KB of gzipped paths and no projection library
+  or atlas. Cost: changing the projection means rerunning a script.
+- **visx for scales, axes and line shapes only.** The radar and the map are
+  plain SVG: less code than bending a library to them.
+- **Colour is never alone.** Diverging scale for measures with a midpoint
+  (attainment around 100%, growth around 0), sequential for sizes. Values are
+  printed in heat cells, status is a shape on the map, radar series differ in
+  dash and marker, anomalies are a diamond.
+- **The radar normalises each axis from the lowest market to the highest**, and
+  says so. It shows position in the field, not absolute size; the median market
+  is drawn for reference. Limited to three markets: more is unreadable.
+- **Market share exists only for the latest month** in the data, so the heat
+  table falls back to attainment and the map says "as of".
+- **Charts lay out with container queries**, because the content column's
+  width depends on whether the tree and the assistant are open, not on the
+  viewport.
+- **`@theme static`**: charts read tokens as `var(--color-…)` in SVG
+  attributes, which Tailwind cannot see and would otherwise drop from the CSS.

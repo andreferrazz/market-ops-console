@@ -39,7 +39,7 @@ export function KpiTiles({ scope, period }: { scope: Scope; period: Period }) {
   const counts = countByStatus(marketsIn(index, scope));
 
   return (
-    <dl className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3">
+    <dl className="grid gap-3 @md:grid-cols-2 @3xl:grid-cols-4">
       <Tile label="Revenue">
         <dd className="flex items-end justify-between gap-2">
           <span className={value}>{formatCurrency(kpis.actual, currency)}</span>

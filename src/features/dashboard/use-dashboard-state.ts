@@ -9,7 +9,9 @@ import {
   useQueryStates,
 } from "nuqs";
 import { useCallback, useMemo } from "react";
+import type { Period } from "@/lib/data/schema";
 import type { Scope } from "@/lib/data/selectors";
+import { MAP_KPIS } from "@/lib/kpi";
 import { useDatasetIndex } from "@/lib/data/use-dataset";
 import { pathForScope, scopeFromPath } from "@/lib/url/scope";
 
@@ -18,9 +20,6 @@ import { pathForScope, scopeFromPath } from "@/lib/url/scope";
  * looking at it (query string). Nothing here is duplicated in component state,
  * so a copied link reproduces the view and back/forward replays each step.
  */
-
-export const MAP_KPIS = ["attainment", "growth", "share", "revenue"] as const;
-export type MapKpi = (typeof MAP_KPIS)[number];
 
 export const VIEWS = ["executive", "analyst"] as const;
 export type View = (typeof VIEWS)[number];
@@ -51,12 +50,21 @@ export function useFilters() {
   return { ...filters, setFilters };
 }
 
-/** Builds a link to another drill level that keeps the current filters. */
-export function useScopeHref(): (scope: Scope) => string {
+/**
+ * Builds a link to another drill level that keeps the current filters.
+ * Pass a period to land on that month as well.
+ */
+export function useScopeHref(): (scope: Scope, period?: Period) => string {
   const index = useDatasetIndex();
   const search = useSearchParams().toString();
   return useCallback(
-    (scope: Scope) => pathForScope(index, scope) + (search ? `?${search}` : ""),
+    (scope: Scope, period?: Period) => {
+      const params = new URLSearchParams(search);
+      if (period === index.dataset.meta.latestPeriod) params.delete("period");
+      else if (period) params.set("period", period);
+      const query = params.toString();
+      return pathForScope(index, scope) + (query ? `?${query}` : "");
+    },
     [index, search],
   );
 }
