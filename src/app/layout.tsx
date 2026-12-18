@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { AppHeader } from "@/components/app-header";
 import { DatasetBoundary } from "@/components/dataset-boundary";
+import { WebVitals } from "@/components/web-vitals";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <WebVitals />
         <Providers>
           <DatasetBoundary>
             {/* The header reads the query string; the boundary lets the static

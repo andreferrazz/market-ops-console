@@ -49,6 +49,17 @@ export function AssistantPanel() {
       el.scrollTop = el.scrollHeight;
   }, [last?.text, last?.status, turns.length]);
 
+  // Stop, Try again and Dismiss remove themselves when pressed. Without this,
+  // keyboard focus would fall back to the top of the page.
+  const input = useRef<HTMLInputElement>(null);
+  const focusInside = useRef(false);
+  useEffect(() => {
+    const active = document.activeElement;
+    const lost =
+      active === document.body || (active instanceof HTMLButtonElement && active.disabled);
+    if (focusInside.current && lost) input.current?.focus();
+  }, [isStreaming, turns.length]);
+
   // A question can be asked from the dashboard; bring the conversation into view.
   const panel = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -71,6 +82,13 @@ export function AssistantPanel() {
   return (
     <aside
       ref={panel}
+      onFocus={() => (focusInside.current = true)}
+      onBlur={(event) => {
+        // relatedTarget is null when the focused element was removed: still "inside".
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          focusInside.current = false;
+        }
+      }}
       aria-labelledby="assistant-heading"
       className="border-ai-line/40 bg-ai-soft flex w-full flex-col gap-3 border-t p-5 xl:w-[400px] xl:shrink-0 xl:border-t-0 xl:border-l"
     >
@@ -134,6 +152,7 @@ export function AssistantPanel() {
           Ask about the data
         </label>
         <input
+          ref={input}
           id="assistant-question"
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
@@ -144,6 +163,7 @@ export function AssistantPanel() {
         />
         {isStreaming ? (
           <button
+            key="stop"
             type="button"
             onClick={stop}
             className="bg-ink text-surface inline-flex min-h-11 items-center gap-2 rounded-(--radius-control) px-4 font-semibold"
@@ -155,6 +175,7 @@ export function AssistantPanel() {
           </button>
         ) : (
           <button
+            key="ask"
             type="submit"
             disabled={!draft.trim()}
             className="bg-ai text-surface min-h-11 rounded-(--radius-control) px-4 font-semibold disabled:opacity-50"

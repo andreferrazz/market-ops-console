@@ -165,3 +165,28 @@ for the README, not a substitute for it.
   `aria-describedby`; focus moves to an invalid field on submit.
 - Known gap: with several invalid fields, focus goes to the first one in
   registration order, which for a newly added condition is not visual order.
+
+## Phase 8: hardening
+
+- **Failures are contained at three levels.** Each panel has its own error
+  boundary (one chart failing costs that chart, not the page or the
+  conversation), each route has `error.tsx`, and `global-error.tsx` covers the
+  root layout. All of them report through one function.
+- **Monitoring is one small module**, `src/lib/monitoring.ts`: caught errors,
+  uncaught errors and promise rejections (`instrumentation-client.ts`), and
+  Core Web Vitals. It posts to `NEXT_PUBLIC_TELEMETRY_URL` with `sendBeacon`
+  when set, and logs otherwise. A vendor SDK would replace that one file.
+- **Accessibility is tested, and the test found a real bug.** axe runs on every
+  screen and on the assistant's and form's error states (0 violations). The
+  keyboard test caught focus falling to the top of the page when Stop removed
+  itself; focus now returns to the question box. Automated checks do not
+  replace a screen-reader pass, which has not been done.
+- **The map loads after the page is interactive.** Measured on throttled
+  Chromium (slow 4G, 4x CPU, local server): HTML for the overview went from
+  69 KB to 42 KB; first paint about 0.65 s; layout shift 0.06 or less; main
+  thread blocked under 100 ms. The cost: the map is not in the server HTML.
+  The markets table, which holds the same figures, is.
+- **The market tree folds away on a phone**, where it pushed the content a
+  screen and a half down.
+- **Baseline security headers** on every response. No Content-Security-Policy
+  yet: Next's inline hydration scripts need a nonce, a larger change.
