@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { AppHeader } from "@/components/app-header";
+import { DatasetBoundary } from "@/components/dataset-boundary";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
@@ -18,10 +20,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <a
           href="#main"
@@ -30,8 +29,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <Providers>
-          <AppHeader />
-          {children}
+          <DatasetBoundary>
+            {/* The header reads the query string; the boundary lets the static
+                404 page prerender without it. Nothing wraps the page itself, so
+                notFound() can still set a real 404 status. */}
+            <Suspense>
+              <AppHeader />
+            </Suspense>
+            {children}
+          </DatasetBoundary>
         </Providers>
       </body>
     </html>

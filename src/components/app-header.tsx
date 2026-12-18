@@ -1,12 +1,11 @@
 import Link from "next/link";
+import { Breadcrumb } from "@/features/dashboard/breadcrumb";
+import { PeriodPicker, ViewToggle } from "@/features/dashboard/view-controls";
 
 export function AppHeader() {
   return (
-    <header className="border-line bg-surface flex flex-wrap items-center gap-4 border-b px-6 py-2.5">
-      <Link
-        href="/"
-        className="font-display flex items-center gap-2.5 text-base font-bold"
-      >
+    <header className="border-line bg-surface flex flex-wrap items-center gap-x-4 gap-y-2 border-b px-6 py-2.5">
+      <Link href="/" className="font-display flex items-center gap-2.5 text-base font-bold">
         <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
           <rect width="24" height="24" rx="6" className="fill-ink" />
           <path
@@ -20,6 +19,10 @@ export function AppHeader() {
         </svg>
         Market Ops
       </Link>
+      <Breadcrumb />
+      <div className="flex-1" />
+      <PeriodPicker />
+      <ViewToggle />
     </header>
   );
 }

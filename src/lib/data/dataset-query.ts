@@ -3,8 +3,7 @@ import { datasetSchema, type Dataset } from "./schema";
 
 async function fetchDataset(): Promise<Dataset> {
   const response = await fetch("/api/dataset");
-  if (!response.ok)
-    throw new Error(`Dataset request failed (${response.status})`);
+  if (!response.ok) throw new Error(`Dataset request failed (${response.status})`);
   return datasetSchema.parse(await response.json());
 }
 

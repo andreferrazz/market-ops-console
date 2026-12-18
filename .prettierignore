@@ -4,3 +4,5 @@ pnpm-lock.yaml
 src/data/*.json
 AGENTS.md
 docs/reference
+test-results
+playwright-report

@@ -1,0 +1,55 @@
+"use client";
+
+import { useParams, useSearchParams } from "next/navigation";
+import { parseAsArrayOf, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
+import { useCallback, useMemo } from "react";
+import type { Scope } from "@/lib/data/selectors";
+import { useDatasetIndex } from "@/lib/data/use-dataset";
+import { pathForScope, scopeFromPath } from "@/lib/url/scope";
+
+/*
+ * Client state that belongs in the URL: where you are (path) and how you are
+ * looking at it (query string). Nothing here is duplicated in component state,
+ * so a copied link reproduces the view and back/forward replays each step.
+ */
+
+export const MAP_KPIS = ["attainment", "growth", "share", "revenue"] as const;
+export type MapKpi = (typeof MAP_KPIS)[number];
+
+export const VIEWS = ["executive", "analyst"] as const;
+export type View = (typeof VIEWS)[number];
+
+/** The drill level, read from the URL path. Unknown paths never reach here (the page 404s). */
+export function useScope(): Scope {
+  const index = useDatasetIndex();
+  const { path } = useParams<{ path?: string[] }>();
+  return useMemo(() => scopeFromPath(index, path ?? []) ?? { level: "portfolio" }, [index, path]);
+}
+
+/** Period, map KPI, comparison set and audience view, read from the query string. */
+export function useFilters() {
+  const index = useDatasetIndex();
+  const { periods, latestPeriod } = index.dataset.meta;
+  const parsers = useMemo(
+    () => ({
+      // An unknown value falls back to the default instead of breaking the page.
+      period: parseAsStringLiteral(periods).withDefault(latestPeriod),
+      kpi: parseAsStringLiteral(MAP_KPIS).withDefault("attainment"),
+      compare: parseAsArrayOf(parseAsString).withDefault([]),
+      view: parseAsStringLiteral(VIEWS).withDefault("executive"),
+    }),
+    [periods, latestPeriod],
+  );
+  const [filters, setFilters] = useQueryStates(parsers, { history: "push" });
+  return { ...filters, setFilters };
+}
+
+/** Builds a link to another drill level that keeps the current filters. */
+export function useScopeHref(): (scope: Scope) => string {
+  const index = useDatasetIndex();
+  const search = useSearchParams().toString();
+  return useCallback(
+    (scope: Scope) => pathForScope(index, scope) + (search ? `?${search}` : ""),
+    [index, search],
+  );
+}
